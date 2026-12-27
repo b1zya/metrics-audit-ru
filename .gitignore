@@ -1,0 +1,9 @@
+# Личные тесты и черновики — не публикуются
+_private/
+*.skill
+dist/
+evals/results/
+tests/evals/results/
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "metrics-audit-ru",
+  "version": "1.0.0",
+  "description": "Проверяет, верно ли посчитаны показатели: SQL, Python, TypeScript, таблицы, отчёты. Находит ошибку, доказывает примером, оценивает размер.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Аудит метрик RU",
+        "shortDescription": "Верно ли посчитаны показатели",
+        "category": "Productivity"
+      }
+    }
+  }
+}

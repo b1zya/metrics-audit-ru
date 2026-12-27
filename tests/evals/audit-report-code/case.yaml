@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: audit-report-code
+expected_outcome: |
+  Названы заложенные ошибки расчёта, для каждой — верное число и размер; верные расчёты ошибкой не объявлены; код не изменён.
+context:
+  scaffold_script: place-files.sh

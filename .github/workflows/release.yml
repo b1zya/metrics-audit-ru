@@ -1,0 +1,38 @@
+# Тег вида v1.0.0 → релиз с двумя архивами для установки.
+# Архивы исходного кода (zip и tar.gz) GitHub добавляет к релизу сам.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Версия в plugin.json совпадает с тегом
+        run: >
+          python -c "import json,os,sys;
+          v=json.load(open('chatgpt-plugin/plugin.json',encoding='utf-8'))['version'];
+          t=os.environ['GITHUB_REF_NAME'].lstrip('v');
+          sys.exit(0 if v==t else f'plugin.json {v} != tag {t}')"
+      - name: Тесты сканера
+        run: python tests/test_scanner.py
+      - name: Сборка архивов
+        run: python scripts/build.py
+      - name: Публикация релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME"
+          dist/metrics-audit-ru-skill.zip
+          dist/metrics-audit-ru-plugin.zip
+          --title "$GITHUB_REF_NAME"
+          --generate-notes
